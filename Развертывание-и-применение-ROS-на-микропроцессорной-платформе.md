@@ -24,7 +24,36 @@
 |Рис. 2. NanoPi NEO|
 
 ## 2.2 Программная платформа
-??????????????
+
+Для того чтобы использовать ROS на NanoPi необходимо установить операционную систему. В нашем случае был использован образ для процессоров ARM [Ubuntu 20.04.6 LTS](https://download.friendlyelec.com/NanoPiNEO). Надо записать образ ОС на microSD карту и вставить карту в слот для microSD. 
+
+|![PI](https://github.com/user-attachments/assets/d7780019-29a4-4178-8980-09049aceeb9e)|
+|------------------------|
+|Рис. 10. Установленная Ubuntu 20.04.6 LTS на NanoPi|
+
+После нужно подключиться к NanoPi по сети с помощью сетевого сканера.
+```
+sudo apt install nmap
+nmap -sn 192.168.1.0/24
+ssh pi@192.168.1.**
+```
+
+Обновить индекс пакетов APT и обновить систему
+```
+sudo apt update
+sudo apt upgrade
+```
+
+Для компиляции базового программного обеспечения, написанного на C и C++
+```
+sudo apt-get update
+sudo apt-get install build-essential
+```
+
+Установка [CMake](https://cmake.org/) на Ubuntu
+```
+sudo apt install cmake
+```
 
 # 3 Развертывание ROS
 ??????????????
