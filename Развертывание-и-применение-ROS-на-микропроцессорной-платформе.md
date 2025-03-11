@@ -54,6 +54,41 @@ sudo apt-get install build-essential
 ```
 sudo apt install cmake
 ```
+[Установка ROS](https://wiki.ros.org/Installation/Ubuntu).
+
+Настройте свой список источников.
+Настройте свой компьютер на прием программного обеспечения от packages.ros.org.
+```
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+```
+
+Настройте свои ключи
+```
+sudo apt install curl # if you haven't already installed curl
+curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+```
+
+Установка
+```
+sudo apt install ros-noetic-desktop
+```
+
+Настройка среды
+Вы должны запускать этот скрипт в каждом терминале bash, в котором вы используете ROS.
+```
+source /opt/ros/noetic/setup.bash
+```
+```
+echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+Зависимости для построения пакетов
+На данный момент вы установили все необходимое для запуска основных пакетов ROS. Для создания собственных рабочих пространств ROS и управления ими существуют различные инструменты и требования, которые распространяются отдельно. Например, [rosinstall](https://wiki.ros.org/rosinstall) - это часто используемый инструмент командной строки, который позволяет вам легко загружать множество исходных текстов для пакетов ROS с помощью одной команды.
+
+Чтобы установить этот инструмент и другие зависимости для создания пакетов ROS, запустите:
+```
+sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
+```
 
 # 3 Развертывание ROS
 ??????????????
