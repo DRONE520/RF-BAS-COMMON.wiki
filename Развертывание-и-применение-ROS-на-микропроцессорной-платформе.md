@@ -209,42 +209,93 @@ cat package.xml
 ...
 </package>
 ```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
+
 
 # 4 Примеры создания нод ROS
-??????????????
+
+
+«Ноды» — это термин ROS для обозначения исполняемого файла, подключённого к сети ROS. Здесь мы создадим узел-издатель («говорящий»), который будет постоянно транслировать сообщения.
+
+Измените каталоги в пакете beginner_tutorials, который вы создали в рабочей среде catkin в предыдущих руководствах:
+```
+roscd beginner_tutorials
+```
+Создайте каталог src в каталоге пакета beginner_tutorials:
+```
+mkdir -p src
+```
+Этот каталог будет содержать любые исходные файлы для нашего пакета beginner_tutorials.
+Создайте файл src/talker.cpp в пакете beginner_tutorials и вставьте в него следующее:
+Создайте файл src/listener.cpp в пакете beginner_tutorials и вставьте в него следующее:
+
+Создание ваших узлов
+В предыдущем руководстве вы использовали [catkin_create_pkg](https://wiki.ros.org/catkin/commands/catkin_create_pkg), который создал для вас файлы [package.xml](https://wiki.ros.org/catkin/package_manifest) и [CMakeLists.txt](https://wiki.ros.org/catkin/CMakeLists.txt).
+
+Сгенерированный [CMakeLists.txt](https://wiki.ros.org/catkin/CMakeLists.txt) должен выглядеть следующим образом (с изменениями, внесёнными в соответствии с руководством [«Создание Msgs и Srvs»](https://wiki.ros.org/ROS/Tutorials/CreatingMsgAndSrv), и удалением неиспользуемых комментариев и примеров). Не беспокойтесь об изменении примеров с комментариями (#), просто добавьте эти несколько строк в конец вашего файла [CMakeLists.txt](https://wiki.ros.org/catkin/CMakeLists.txt):
+```
+add_executable(talker src/talker.cpp)
+target_link_libraries(talker ${catkin_LIBRARIES})
+add_dependencies(talker beginner_tutorials_generate_messages_cpp)
+
+add_executable(listener src/listener.cpp)
+target_link_libraries(listener ${catkin_LIBRARIES})
+add_dependencies(listener beginner_tutorials_generate_messages_cpp)
+```
+Теперь запускай catkin_make:
+```
+In your catkin workspace
+cd ~/catkin_ws
+catkin_make  
+```
+
+Если вы используете catkin, убедитесь, что вы запустили файл setup.sh в своём рабочем пространстве после вызова catkin_make, но до того, как попытаетесь использовать свои приложения:
+Publisher:
+```
+In your catkin workspace
+cd ~/catkin_ws
+source ./devel/setup.bash
+```
+```
+rosrun beginner_tutorials talker
+```
+Subscriber:
+```
+rosrun beginner_tutorials listener
+```
+|![Снимок экрана от 2025-03-05 13-39-23](https://github.com/user-attachments/assets/3c27f9f9-55a8-46e6-9cd0-1c5a74529f5e)|
+|------------------------|
+|Рис. 5. Сборка ноды|
 
 # 5 Пример применения нод ROS
-??????????????
+
+roscore - это первое, что вы должны запустить при использовании ROS.
+
+
+```
+roscore
+```
+|![Снимок экрана от 2025-03-05 13-39-46](https://github.com/user-attachments/assets/615bbfd9-f13d-4bca-8eab-9b4a532d1bd1)|
+|------------------------|
+|Рис. 5. Запуск ноды roscore|
+
+rosnode отображает информацию об узлах ROS, которые запущены в данный момент. Команда rosnode list выводит список этих активных узлов.:
+```
+rosnode list
+```
+
+rosrun позволяет использовать имя пакета для непосредственного запуска узла внутри пакета (без необходимости знать путь к пакету).
+В новом терминале:
+```
+rosrun [package_name] [node_name]
+```
+при rosnode list вы увидите что-то похожее на:
+```
+/rosout
+/mynode
+```
+|![Снимок экрана от 2025-03-05 13-52-17](https://github.com/user-attachments/assets/f88e52c9-2007-490b-8e0e-c6d33b978f8f)|
+|------------------------|
+|Рис. 5. Пример использования нод|
 
 # 6 Заключение
 ??????????????
