@@ -105,37 +105,109 @@ cd ~/catkin_ws/
 catkin_make
 ```
 Команда [catkin_make](https://wiki.ros.org/catkin/commands/catkin_make) — это удобный инструмент для работы с рабочими пространствами catkin. При первом запуске в вашем рабочем пространстве она создаст ссылку CMakeLists.txt в папке 'src'.
+
+Навигация по файловой системе ROS
+Предварительные условия
+В этом руководстве мы рассмотрим пакет ros-tutorials. Пожалуйста, установите его с помощью
+```
+sudo apt-get install ros-noetic-ros-tutorials
+```
+Инструменты файловой системы
+Код распределён по многим пакетам ROS. Навигация с помощью инструментов командной строки, таких как ls и cd, может быть очень утомительной, поэтому ROS предоставляет вспомогательные инструменты.
+
+
+Использование [rospack](https://wiki.ros.org/rospack)
+rospack позволяет получать информацию о пакетах. В этом руководстве мы рассмотрим только опцию find, которая возвращает путь к пакету.
+
+Использование:
+```
+rospack find [package_name]
+rospack find roscpp
+```
+вернулся бы: /opt/ros/kinetic/share/roscpp
+
+Использование roscd
+[roscd](https://wiki.ros.org/rosbash#roscd) является частью пакета [rosbash](https://wiki.ros.org/rosbash). Он позволяет напрямую переходить из каталога ([cd](http://ss64.com/bash/cd.html)) в пакет или стек. 
+```
+roscd <package-or-stack>[/subdir]
+roscd roscpp
+```
+Теперь давайте выведем рабочий каталог с помощью команды [pwd](http://ss64.com/bash/pwd.html) в Unix:
+```
+pwd
+```
+roscd log перенаправит вас в папку, где ROS хранит файлы журналов. Обратите внимание, что если вы ещё не запускали программы ROS, то получите сообщение об ошибке, что такой папки ещё нет.
+
+Если вы уже запускали какую-либо программу ROS раньше, попробуйте:
+```
+roscd log
+```
+[rosls](https://wiki.ros.org/rosbash#rosls) является частью пакета [rosbash](https://wiki.ros.org/rosbash). Он позволяет выполнять [ls](http://ss64.com/bash/ls.html) непосредственно в пакете по имени, а не по абсолютному пути.
+```
+rosls <package-or-stack>[/subdir]
+rosls roscpp_tutorials
 ```
 ```
+Создание пакета catkin
+В этом руководстве показано, как использовать скрипт [catkin_create_pkg](https://wiki.ros.org/catkin/commands/catkin_create_pkg) для создания нового пакета catkin и что можно с ним делать после создания.
+
+Сначала перейдите в каталог исходного кода рабочей среды catkin, которую вы создали в [руководстве по созданию рабочей среды для catkin](https://wiki.ros.org/catkin/Tutorials/create_a_workspace):
+```
+You should have created this in the Creating a Workspace Tutorial
+cd ~/catkin_ws/src
+```
+Теперь используйте скрипт catkin_create_pkg, чтобы создать новый пакет под названием «beginner_tutorials», который зависит от std_msgs, roscpp и rospy:
+```
+catkin_create_pkg beginner_tutorials std_msgs rospy roscpp
+```
+Это создаст папку beginner_tutorials, которая содержит [package.xml](https://wiki.ros.org/catkin/package.xml) и [CMakeLists.txt](https://wiki.ros.org/catkin/CMakeLists.txt), частично заполненные информацией, которую вы предоставили catkin_create_pkg.
+
+catkin_create_pkg требует, чтобы вы указали имя_пакета и, при необходимости, список зависимостей, от которых зависит этот пакет:
+```
+This is an example, do not try to run this
+catkin_create_pkg <package_name> [depend1] [depend2] [depend3]
+```
+catkin_create_pkg также имеет более продвинутые функции, которые описаны в [catkin/commands/catkin_create_pkg](https://wiki.ros.org/catkin/commands/catkin_create_pkg).
+```
+Создание рабочей области catkin и поиск установочного файла
+Теперь вам нужно собрать пакеты в рабочей области catkin:
+```
+cd ~/catkin_ws
+catkin_make
+```
+После создания рабочей среды в подпапке devel была создана аналогичная структура, которую вы обычно находите в /opt/ros/$ROSDISTRO_NAME.
+
+Чтобы добавить рабочее пространство в среду ROS, вам нужно использовать сгенерированный установочный файл:
+```
+. ~/catkin_ws/devel/setup.bash
+```
+зависимости от пакетов
+
+Зависимости первого порядка
+При использовании [catkin_create_pkg](https://wiki.ros.org/catkin/commands/catkin_create_pkg) ранее было предоставлено несколько зависимостей пакетов. Эти зависимости первого порядка теперь можно просмотреть с помощью инструмента rospack.
+```
+rospack depends1 beginner_tutorials 
 ```
 ```
+roscpp
+rospy
+std_msgs
+```
+Как видите, rospack перечисляет те же зависимости, которые использовались в качестве аргументов при запуске catkin_create_pkg. Эти зависимости для пакета хранятся в файле package.xml:
+
+```
+roscd beginner_tutorials
+cat package.xml
 ```
 ```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
-```
+<package format="2">
+...
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+...
+</package>
 ```
 ```
 ```
