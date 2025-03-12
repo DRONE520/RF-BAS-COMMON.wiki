@@ -248,20 +248,6 @@ cd ~/catkin_ws
 catkin_make  
 ```
 
-Если вы используете catkin, убедитесь, что вы запустили файл setup.sh в своём рабочем пространстве после вызова catkin_make, но до того, как попытаетесь использовать свои приложения:
-Publisher:
-```
-In your catkin workspace
-cd ~/catkin_ws
-source ./devel/setup.bash
-```
-```
-rosrun beginner_tutorials talker
-```
-Subscriber:
-```
-rosrun beginner_tutorials listener
-```
 |![Снимок экрана от 2025-03-05 13-39-23](https://github.com/user-attachments/assets/3c27f9f9-55a8-46e6-9cd0-1c5a74529f5e)|
 |------------------------|
 |Рис. 5. Сборка ноды|
@@ -288,14 +274,29 @@ rosrun позволяет использовать имя пакета для н
 ```
 rosrun [package_name] [node_name]
 ```
+Если вы используете catkin, убедитесь, что вы запустили файл setup.sh в своём рабочем пространстве после вызова catkin_make, но до того, как попытаетесь использовать свои приложения:
+Publisher:
+```
+In your catkin workspace
+cd ~/catkin_ws
+source ./devel/setup.bash
+```
+```
+rosrun beginner_tutorials talker
+```
+Subscriber:
+```
+rosrun beginner_tutorials listener
+```
 при rosnode list вы увидите что-то похожее на:
 ```
 /rosout
-/mynode
+/talker
+/listener
 ```
 |![Снимок экрана от 2025-03-05 13-52-17](https://github.com/user-attachments/assets/f88e52c9-2007-490b-8e0e-c6d33b978f8f)|
 |------------------------|
-|Рис. 6. Пример использования нод|
+|Рис. 6. Пример использования нод. Слева - talker. Справа - listener.|
 
 # 6 Заключение
 На этом этапе обучения новичков вы должны понимать основные концепции ROS.
