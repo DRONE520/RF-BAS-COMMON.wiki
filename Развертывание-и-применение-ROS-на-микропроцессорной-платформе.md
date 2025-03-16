@@ -55,7 +55,7 @@ sudo apt-get install build-essential
 ```
 sudo apt install cmake
 ```
-[### Установка ROS](https://wiki.ros.org/Installation/Ubuntu).
+### [Установка ROS](https://wiki.ros.org/Installation/Ubuntu).
 
 Настройте свой список источников.
 Настройте свой компьютер на прием программного обеспечения от packages.ros.org.
