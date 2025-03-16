@@ -25,6 +25,7 @@
 
 ## 2.2 Программная платформа
 
+### Установка операционной системы Ubuntu
 Для того чтобы использовать ROS на NanoPi необходимо установить операционную систему. В нашем случае был использован образ для процессоров ARM [Ubuntu 20.04.6 LTS](https://download.friendlyelec.com/NanoPiNEO). Надо записать образ ОС на microSD карту и вставить карту в слот для microSD. 
 
 |![PI](https://github.com/user-attachments/assets/d7780019-29a4-4178-8980-09049aceeb9e)|
@@ -54,7 +55,7 @@ sudo apt-get install build-essential
 ```
 sudo apt install cmake
 ```
-[Установка ROS](https://wiki.ros.org/Installation/Ubuntu).
+[### Установка ROS](https://wiki.ros.org/Installation/Ubuntu).
 
 Настройте свой список источников.
 Настройте свой компьютер на прием программного обеспечения от packages.ros.org.
