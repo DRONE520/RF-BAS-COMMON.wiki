@@ -99,7 +99,8 @@ sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator 
 ```
 printenv | grep ROS
 ```
-|![Снимок экрана от 2025-02-12 11-50-07](https://github.com/user-attachments/assets/6107b744-9735-4909-9279-d3e230fca418)|
+
+|![Снимок экрана от 2025-02-12 11-50-07](https://github.com/user-attachments/assets/bf81389d-9451-4d8d-8712-39594e5c8c47)|
 |------------------------|
 |Рис. 4. Установленная ROS на Ubuntu 20.04.6 LTS|
 
