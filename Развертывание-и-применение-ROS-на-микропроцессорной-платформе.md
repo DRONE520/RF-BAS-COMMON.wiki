@@ -99,9 +99,9 @@ sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator 
 ```
 printenv | grep ROS
 ```
-|![PI](https://github.com/user-attachments/assets/d7780019-29a4-4178-8980-09049aceeb9e)|
+|![Снимок экрана от 2025-02-12 11-50-07](https://github.com/user-attachments/assets/6107b744-9735-4909-9279-d3e230fca418)|
 |------------------------|
-|Рис. 4. Установленная Ubuntu 20.04.6 LTS на NanoPi|
+|Рис. 4. Установленная ROS на Ubuntu 20.04.6 LTS|
 
 # 3. Развертывание ROS
 
