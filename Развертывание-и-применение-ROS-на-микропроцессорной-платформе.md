@@ -132,14 +132,14 @@ sudo apt-get install ros-noetic-ros-tutorials
 
 1. Использование rospack позволяет получать информацию о пакетах. Опция find возвращает путь к пакету
 ```
-rospack find [package_name]
+# rospack find [package_name]
 # example: rospack find roscpp
 # return: /opt/ros/noetic/share/roscpp
 ```
 
 2. Использование roscd (является частью пакета) позволяет напрямую переходить из каталога в пакет или стек. Для вывода рабочего каталога можно использовать команды pwd в Unix
 ```
-roscd <package-or-stack>[/subdir]
+# roscd <package-or-stack>[/subdir]
 # example: roscd roscpp
            pwd
 # return: YOUR_INSTALL_PATH/share/roscpp
@@ -151,7 +151,7 @@ roscd log
 ```
 4. rosls является частью пакета rosbash. Он позволяет выполнять ls непосредственно в пакете по имени, а не по абсолютному пути
 ```
-rosls <package-or-stack>[/subdir]
+# rosls <package-or-stack>[/subdir]
 # example: rosls roscpp_tutorials
 # return: cmake launch package.xml  srv
 ```
