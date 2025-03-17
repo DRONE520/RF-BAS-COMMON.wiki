@@ -233,11 +233,11 @@ mkdir -p src
 
 int main(int argc, char** argv) {
 	ros::init(argc, argv, "talker"); 
-/*Необходимо вызвать ros::init() перед использованием любой другой части системы ROS.*/
+/* Необходимо вызвать ros::init() перед использованием любой другой части системы ROS. */
 
 	ros::NodeHandle n; 
-/*NodeHandle является основной точкой доступа для обмена данными с системой ROS. Первый созданный NodeHandle 
-* полностью инициализирует этот узел, а последний уничтоженный NodeHandle завершит работу узла.*/
+/* NodeHandle является основной точкой доступа для обмена данными с системой ROS. Первый созданный NodeHandle 
+* полностью инициализирует этот узел, а последний уничтоженный NodeHandle завершит работу узла. */
 
 	ros::Publisher chatter_pub = n.advertise<std_msgs::String>("chatter", 1000); 
 /* 
@@ -288,7 +288,7 @@ void chatterCallback(const std_msgs::String::ConstPtr& msg) {
 int main(int argc, char** argv)
 {
 	ros::init(argc, argv, "listener");
-/*Необходимо вызвать ros::init() перед использованием любой другой части системы ROS.*/
+/* Необходимо вызвать ros::init() перед использованием любой другой части системы ROS. */
 
 	ros::NodeHandle n;
 /*
