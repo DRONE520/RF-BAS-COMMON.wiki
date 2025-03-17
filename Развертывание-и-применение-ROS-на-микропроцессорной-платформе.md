@@ -362,7 +362,6 @@ rosrun beginner_tutorials listener
 ```
 
 Для отображения информации о запущенных в данный момент нодах используется команда rosnode list, которая выводит список активных нод
-
 ```
 rosnode list
 # return: /rosout
@@ -370,7 +369,7 @@ rosnode list
 #         /listener
 ```
 
-|![Снимок экрана от 2025-03-05 13-52-17](https://github.com/user-attachments/assets/f88e52c9-2007-490b-8e0e-c6d33b978f8f)|
+|![Снимок экрана от 2025-03-05 13-52-17](https://github.com/user-attachments/assets/caf5d6cc-0476-4e52-ae7f-82840e638bed)|
 |------------------------|
 |Рис. 7. Пример использования нод. Слева - talker. Справа - listener.|
 
