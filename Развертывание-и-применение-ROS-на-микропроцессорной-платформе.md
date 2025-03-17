@@ -121,7 +121,7 @@ catkin_make
 
 Краткий обзор концепций файловой системы.
 Пакеты: Пакеты - это программная организационная единица ROS-кода. Каждый пакет может содержать библиотеки, исполняемые файлы, скрипты или другие артефакты.
-Манифесты (package.xml): Манифест - это описание пакета. Он служит для определения зависимостей между пакетами и сбора метаинформации о пакете, такой как версия, сопровождающий, лицензия и т.д...
+Манифесты (package.xml): Манифест - это описание пакета. Он служит для определения зависимостей между пакетами и сбора метаинформации о пакете, такой как версия, сопровождающий, лицензия и т.д. 
 Первым делом нужно установить пакет ros-tutorials
 ```
 sudo apt-get install ros-noetic-ros-tutorials
@@ -130,14 +130,14 @@ sudo apt-get install ros-noetic-ros-tutorials
 Инструменты файловой системы
 Код распределён по многим пакетам ROS. Навигация с помощью инструментов командной строки, таких как ls и cd, может быть очень утомительной, поэтому ROS предоставляет вспомогательные инструменты:
 
-1. Использование rospack позволяет получать информацию о пакетах. Опция find возвращает путь к пакету.
+1. Использование rospack позволяет получать информацию о пакетах. Опция find возвращает путь к пакету
 ```
 rospack find [package_name]
 # example: rospack find roscpp
 # return: /opt/ros/noetic/share/roscpp
 ```
 
-2. Использование roscd (является частью пакета) позволяет напрямую переходить из каталога в пакет или стек. Для вывода рабочего каталога можно использовать команды pwd в Unix:
+2. Использование roscd (является частью пакета) позволяет напрямую переходить из каталога в пакет или стек. Для вывода рабочего каталога можно использовать команды pwd в Unix
 ```
 roscd <package-or-stack>[/subdir]
 # example: roscd roscpp
@@ -145,11 +145,11 @@ roscd <package-or-stack>[/subdir]
 # return: YOUR_INSTALL_PATH/share/roscpp
 ```
 
-3. roscd log перенаправит вас в папку, где ROS хранит файлы логов. 
+3. roscd log перенаправит вас в папку, где ROS хранит файлы логов
 ```
 roscd log
 ```
-4. rosls является частью пакета rosbash. Он позволяет выполнять ls непосредственно в пакете по имени, а не по абсолютному пути.
+4. rosls является частью пакета rosbash. Он позволяет выполнять ls непосредственно в пакете по имени, а не по абсолютному пути
 ```
 rosls <package-or-stack>[/subdir]
 # example: rosls roscpp_tutorials
@@ -158,67 +158,64 @@ rosls <package-or-stack>[/subdir]
 
 ### Создание пакета catkin
 
-В этом руководстве показано, как использовать скрипт [catkin_create_pkg](https://wiki.ros.org/catkin/commands/catkin_create_pkg) для создания нового пакета catkin и что можно с ним делать после создания.
-
-Сначала перейдите в каталог исходного кода рабочей среды catkin, которую вы создали в [руководстве по созданию рабочей среды для catkin](https://wiki.ros.org/catkin/Tutorials/create_a_workspace):
+Прежде чем продолжить работу, необходимо создать пустое рабочее пространство catkin. В этом разделе показано, как использовать скрипт catkin_create_pkg для создания нового пакета catkin. Рекомендуемый метод работы с пакетами catkin - использование рабочей области catkin, но можно также создавать пакеты catkin автономно. Обычная рабочая область может выглядеть следующим образом
 ```
-You should have created this in the Creating a Workspace Tutorial
+workspace_folder/        -- WORKSPACE
+  src/                   -- SOURCE SPACE
+    CMakeLists.txt       -- 'Toplevel' CMake file, provided by catkin
+    package_1/
+      CMakeLists.txt     -- CMakeLists.txt file for package_1
+      package.xml        -- Package manifest for package_1
+    ...
+    package_n/
+      CMakeLists.txt     -- CMakeLists.txt file for package_n
+      package.xml        -- Package manifest for package_n
+```
+
+Сначала нужно перейти в каталог исходного кода рабочей среды catkin.
+```
 cd ~/catkin_ws/src
 ```
-Теперь используйте скрипт catkin_create_pkg, чтобы создать новый пакет под названием «beginner_tutorials», который зависит от std_msgs, roscpp и rospy:
+
+Далее надо применить скрипт catkin_create_pkg, чтобы создать новый пакет под названием «beginner_tutorials», который зависит от std_msgs, roscpp и rospy. catkin_create_pkg требует указания package_name и, при необходимости, списка зависимостей для этого пакета.
 ```
+# example: catkin_create_pkg <package_name> [depend1] [depend2] [depend3]
 catkin_create_pkg beginner_tutorials std_msgs rospy roscpp
 ```
-Это создаст папку beginner_tutorials, которая содержит [package.xml](https://wiki.ros.org/catkin/package.xml) и [CMakeLists.txt](https://wiki.ros.org/catkin/CMakeLists.txt), частично заполненные информацией, которую вы предоставили catkin_create_pkg.
 
-catkin_create_pkg требует, чтобы вы указали имя_пакета и, при необходимости, список зависимостей, от которых зависит этот пакет:
-```
-This is an example, do not try to run this
-catkin_create_pkg <package_name> [depend1] [depend2] [depend3]
-```
-catkin_create_pkg также имеет более продвинутые функции, которые описаны в [catkin/commands/catkin_create_pkg](https://wiki.ros.org/catkin/commands/catkin_create_pkg).
-```
-Создание рабочей области catkin и поиск установочного файла
-Теперь вам нужно собрать пакеты в рабочей области catkin:
+Это создаст папку beginner_tutorials, которая содержит package.xml и CMakeLists.txt, частично заполненные информацией. Теперь нужно собрать пакеты в рабочей области catkin:
 ```
 cd ~/catkin_ws
 catkin_make
 ```
-После создания рабочей среды в подпапке devel была создана аналогичная структура, которую вы обычно находите в /opt/ros/$ROSDISTRO_NAME.
 
 Чтобы добавить рабочее пространство в среду ROS, вам нужно использовать сгенерированный установочный файл:
 ```
 . ~/catkin_ws/devel/setup.bash
 ```
-зависимости от пакетов
 
-Зависимости первого порядка
-При использовании [catkin_create_pkg](https://wiki.ros.org/catkin/commands/catkin_create_pkg) ранее было предоставлено несколько зависимостей пакетов. Эти зависимости первого порядка теперь можно просмотреть с помощью инструмента rospack.
+При использовании catkin_create_pkg ранее было предоставлено несколько зависимостей пакетов. Эти зависимости можно просмотреть с помощью инструмента rospack.
 ```
 rospack depends1 beginner_tutorials 
+# return: roscpp
+#         rospy
+#         std_msgs
 ```
-```
-roscpp
-rospy
-std_msgs
-```
-Как видите, rospack перечисляет те же зависимости, которые использовались в качестве аргументов при запуске catkin_create_pkg. Эти зависимости для пакета хранятся в файле package.xml:
 
+Как видно, rospack перечисляет те же зависимости, которые использовались в качестве аргументов при запуске catkin_create_pkg. Эти зависимости для пакета хранятся в файле package.xml
 ```
 roscd beginner_tutorials
 cat package.xml
+# return: 
+# <package format="2">
+# ...
+#   <buildtool_depend>catkin</buildtool_depend>
+#   <build_depend>roscpp</build_depend>
+#   <build_depend>rospy</build_depend>
+#   <build_depend>std_msgs</build_depend>
+# ...
+# </package>
 ```
-```
-<package format="2">
-...
-  <buildtool_depend>catkin</buildtool_depend>
-  <build_depend>roscpp</build_depend>
-  <build_depend>rospy</build_depend>
-  <build_depend>std_msgs</build_depend>
-...
-</package>
-```
-
 
 # 4. Примеры создания нод ROS
 
