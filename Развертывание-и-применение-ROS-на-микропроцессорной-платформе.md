@@ -179,7 +179,7 @@ cd ~/catkin_ws/src
 
 Далее надо применить скрипт catkin_create_pkg, чтобы создать новый пакет под названием «beginner_tutorials», который зависит от std_msgs, roscpp и rospy. catkin_create_pkg требует указания package_name и, при необходимости, списка зависимостей для этого пакета
 ```
-# example: catkin_create_pkg <package_name> [depend1] [depend2] [depend3]
+# catkin_create_pkg <package_name> [depend1] [depend2] [depend3]
 catkin_create_pkg beginner_tutorials std_msgs rospy roscpp
 ```
 
@@ -340,7 +340,7 @@ roscore
 
 Для запуска нод talker и listener _**в отдельных терминалах**_ из пакета beginner_tutorials применяется команда rosrun, которая позволяет использовать package_name для непосредственного запуска узла внутри пакета (без необходимости знать путь к пакету).
 ```
-# example: rosrun [package_name] [node_name]
+# rosrun [package_name] [node_name]
 ```
 
 Если используется catkin, то нужно убедится, что запущен файл setup.sh в рабочем пространстве после вызова catkin_make, но до того, как будут использоваться ноды:
@@ -361,7 +361,7 @@ rosrun beginner_tutorials talker
 rosrun beginner_tutorials listener
 ```
 
-Для отображения информации о запущенных в данный момент нодах используется команда rosnode list, которая выводит список этих активных нод
+Для отображения информации о запущенных в данный момент нодах используется команда rosnode list, которая выводит список активных нод
 
 ```
 rosnode list
