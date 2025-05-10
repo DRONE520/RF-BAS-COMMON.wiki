@@ -61,6 +61,7 @@ pip install -r requirements.txt
 ### Способ 1: Запуск MAVProxy через MAVProxyWinUSB.bat
 Этот метод подходит для **быстрого запуска** без установки.  
 1. Запуск через MAVProxyWinUSB.bat:  
+
     a. В корневой директории проекта перейдите в папку MAVProxy.
 
     b. Откройте MAVProxyWinUSB.bat в текстовом редакторе.  
@@ -68,11 +69,9 @@ pip install -r requirements.txt
     c. Проверьте параметры (например, COM-порт):
 ```
 НАШ КОД
-```
-    d. Запустите MAVProxyWinUSB.bat (двойной клик).
-Откройте MAVProxyWinUSB.bat в текстовом редакторе.
+```  
 
-Проверьте параметры (например, COM-порт):
+    d. Запустите MAVProxyWinUSB.bat (двойной клик).
 
 # 4. Интеграция MAVProxy с программами для управления БАС
 ????????????????????
