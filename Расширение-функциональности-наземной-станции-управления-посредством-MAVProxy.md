@@ -51,9 +51,12 @@ MAVProxy — это консольная программа для управл
 ```
 cd # папка для клонирования репозитория
 git clone https://github.com/ArduPilot/MAVProxy.git
-cd MAVProxy
 ```
+3. Установка Python-зависимостей  
 
+```
+pip install -r requirements.txt
+```
 
 # 4. Интеграция MAVProxy с программами для управления БАС
 ????????????????????
