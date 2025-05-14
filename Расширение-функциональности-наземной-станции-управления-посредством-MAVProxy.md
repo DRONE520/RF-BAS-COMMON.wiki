@@ -41,7 +41,7 @@ MAVProxy — это консольная программа для управл
 
 * Visual Studio Code (среда разработки);  
 
-* Python 3.8+ (использовалась _**3.Х!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!**_, при установке отметить галочку "Add Python to PATH");  
+* Python 3.8+ (использовалась _**3.13.2**_, при установке отметить галочку "Add Python to PATH");  
 
 * Git (для клонирования репозитория).  
 
@@ -57,6 +57,13 @@ git clone https://github.com/ArduPilot/MAVProxy.git
 ```
 pip install -r requirements.txt
 ```
+
+4. Для корректной сборки проекта нужно в файле `.\MAVProxy\mavproxy.py` после импорта библиотеки `pymavlink` добавить следующие строки, так как код из данного файла не "видит" родительскую директорию `MAVProxy`:
+```
+import sys
+import pathlib
+sys.path.append(str(pathlib.Path(__file__).parent.parent))
+```
 ## Способы сборки MAVProxy
 ### Способ 1: Запуск MAVProxy через MAVProxyWinUSB.bat
 
@@ -68,7 +75,10 @@ pip install -r requirements.txt
 
 3. Проверьте параметры (например, COM-порт):
 ```
-НАШ КОД
+cd ..\
+python.exe -m pip install --upgrade build . --user
+python.exe .\MAVProxy\mavproxy.py --console --master=COM8 --out 127.0.0.1:14550
+pause
 ```
 4. Запустите `MAVProxyWinUSB.bat` (двойной клик).  
 
