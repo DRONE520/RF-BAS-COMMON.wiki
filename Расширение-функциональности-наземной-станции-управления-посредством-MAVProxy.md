@@ -215,5 +215,7 @@ log cancel
 * БПЛА - беспилотный летательный аппарат
 
 # 9. Литература
-????????????????????
-[mav.txt](https://github.com/user-attachments/files/20206595/mav.txt)
+1. Документация ArduPilot/MAVProxy. https://ardupilot.org/mavproxy/.
+2. Официальный репозиторий MAVProxy (GitHub). https://github.com/ArduPilot/MAVProxy.
+3. Using Pymavlink Libraries (mavgen) | MAVLink Guide. https://mavlink.io/en/mavgen_python/.
+4. Документация ArduPilot/Mission Planner. https://ardupilot.org/planner/.
