@@ -14,9 +14,9 @@
 * рассмотреть различные способы расширения функциональности наземной станции управления посредством MAVProxy.  
 
 # 2. Назначение и характеристики MAVProxy
-MAVProxy — это консольная программа для управления дронами через протокол MAVLink [1]. Она поддерживает подключение к автономным БПЛА (PX4 [4], ArduPilot [5]), передачу телеметрии, управление вручную и автоматическими миссиями. Управление дроном осуществляется через командную строку. ПО поддерживает сценарии автоматизации, телеметрию и интеграцию с другими станциями наземного управления.  
+MAVProxy — это консольная программа для управления дронами через протокол MAVLink. Она поддерживает подключение к автономным БПЛА (PX4 [4], ArduPilot [5]), передачу телеметрии, управление вручную и автоматическими миссиями (см. таблицу 1). Управление дроном осуществляется через командную строку (рис. 1). ПО поддерживает сценарии автоматизации, телеметрию и интеграцию с другими станциями наземного управления.  
 
-### Основные характеристики MAVProxy
+### Таблица 1. Основные характеристики MAVProxy
 
 | Характеристика               | Описание |
 |------------------------------|----------|
@@ -29,25 +29,29 @@ MAVProxy — это консольная программа для управл
 | **Язык программирования**   | Python (встроенная поддержка скриптов) |
 | **Многоканальность** | Возможность работы с несколькими БАС одновременно |
 
+| ![image](https://github.com/user-attachments/assets/bb9cc706-3b99-4df2-b392-003b812e8e7c) |
+|:---------------:|
+| Рисунок 1. Схема работы MAVProxy |
+
 ### Ключевые возможности:
 - полный контроль через командную строку;
 - гибкая система модулей и плагинов;
 - интеграция с внешними системами через API;
-- маршрутизация MAVLink-сообщений;
+- маршрутизация MAVLink-сообщений.
 
 # 3. Сборка MAVProxy
 1. Установка зависимостей
 Перед сборкой необходимо установить:  
 
-* Visual Studio Code (среда разработки);  
+* Visual Studio Code (среда разработки) [6];  
 
-* Python 3.8+ (использовалась 3.13.2, при установке отметить галочку "Add Python to PATH");  
+* Python 3.8+ (использовалась 3.13.2, при установке отметить галочку "Add Python to PATH") [7];  
 
-* Git (для клонирования репозитория).  
+* Git (для клонирования репозитория) [8].  
 
 2. Клонирование репозитория  
 
-Ссылка на клонируемый репозиторий MAVProxy: https://github.com/ArduPilot/MAVProxy [2].  
+Ссылка на клонируемый репозиторий MAVProxy: https://github.com/ArduPilot/MAVProxy [9].  
 ```
 cd # папка для клонирования репозитория
 git clone https://github.com/ArduPilot/MAVProxy.git
@@ -86,7 +90,7 @@ pause
 
 Этот метод создает **установочный .exe-файл** для удобного развертывания [1].  
 
-1. Установите программу [Inno Setup](http://www.jrsoftware.org/isdl.php#stable) [3].  
+1. Установите программу [Inno Setup](http://www.jrsoftware.org/isdl.php#stable) [10].  
 
 2. В корневой директории проекта перейдите в папку `windows`.  
 
@@ -94,7 +98,9 @@ pause
 
 4. Запустите установщик и следуйте инструкциям в нём.
 
-### Сравнение методов сборки MAVProxy
+Сравнение методов указано в таблице 2.
+
+### Таблица 2. Сравнение методов сборки MAVProxy
 | Критерий       | Через MAVProxyWinUSB.bat       | Через MAVProxyWinBuild.bat     |
 |:---------------:|:----------------------------------------:|:---------------------------------------------:|
 | **Сложность**  | Просто (требуется только Python)         | Средняя (нужны Python и Inno Setup)            |
@@ -103,7 +109,7 @@ pause
 | **Использование** | Для разработки               | Для конечных пользователей                   |
 
 # 4. Интеграция MAVProxy с программами для управления БАС
-1. Установите Mission Planner с официального сайта https://ardupilot.org/planner/docs/mission-planner-installation.html [4] при установке следуйте инструкциям с сайта.
+1. Установите Mission Planner с официального сайта https://ardupilot.org/planner/docs/mission-planner-installation.html [3] при установке следуйте инструкциям с сайта. Mission Planner при интеграции выступает в ролях графической надстройки над MAVProxy, инструмента начальной настройки и глубокого анализа и резервного интерфейса управления, в то время как MAVProxy обеспечивает легковесное управление, автоматизацию и гибкую маршрутизацию данных. Такая интеграция особенно полезна для сложных операций, где требуется и гибкость консольного управления, и мощная визуализация.
 2. Запустите Mission Planner.
 3. Подключите по USB телеметрическую радиостанцию. Запустите `MAVProxy` одним из способов [1]:
     * двойным кликом по `MAVProxyWinUSB.bat`;
@@ -222,6 +228,9 @@ log cancel
 4. Документация ArduPilot/Mission Planner. https://ardupilot.org/planner/.
 4. PX4/PX4-Autopilot: PX4 Autopilot Software. https://github.com/PX4/PX4-Autopilot.
 5. ArduPilot - Versatile, Trusted, Open. https://ardupilot.org/.
-2. Официальный репозиторий MAVProxy (GitHub). https://github.com/ArduPilot/MAVProxy.
-3. Inno Setup Downloads. https://jrsoftware.org/isdl.php#stable.
-5. Using Pymavlink Libraries (mavgen) | MAVLink Guide. https://mavlink.io/en/mavgen_python/.
+6. Visual Studio Code - Code Editing. Redefined. https://code.visualstudio.com/.
+7. Download Python | Python.org. https://www.python.org/downloads/.
+8. Git - Installing Git. https://git-scm.com/book/en/v2/Getting-Started-Installing-Git.
+9. Официальный репозиторий MAVProxy (GitHub). https://github.com/ArduPilot/MAVProxy.
+10. Inno Setup Downloads. https://jrsoftware.org/isdl.php#stable.
+11. Using Pymavlink Libraries (mavgen) | MAVLink Guide. https://mavlink.io/en/mavgen_python/.
