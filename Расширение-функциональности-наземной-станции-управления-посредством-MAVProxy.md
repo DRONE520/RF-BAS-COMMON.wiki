@@ -201,7 +201,7 @@ python .venv\Scripts\mavlogdump.py --format csv --types ATTITUDE my_telemetry.tl
 ### Таблица 4. Поля сообщения ATTITUDE
 | Поле                    | Единицы измерения      | Описание                                                                 |
 |-------------------------|------------------------|--------------------------------------------------------------------------|
-| `timestamp`             | секунды (float)        | Временная метка в формате Unix time (время получения сообщения на наземной станции). Это не время с дрона, а системное время компьютера.    |
+| `timestamp`             | секунды (float)        | Временная метка в формате Unix time [14] (время получения сообщения на наземной станции). Это не время с дрона, а системное время компьютера.    |
 | `ATTITUDE.time_boot_ms` | миллисекунды (int)     | Время с момента запуска системы дрона (boot time), в миллисекундах. Используется для точной синхронизации данных внутри дрона.       |
 | `ATTITUDE.roll`         | радианы                | Угол крена (roll) — наклон дрона вокруг продольной оси (ось X). Значение положительное, если правое крыло/мотор ниже левого.            |
 | `ATTITUDE.pitch`        | радианы                | Угол тангажа (pitch) — наклон дрона вокруг поперечной оси (ось Y). Положительный угол, когда нос дрона поднят.         |
@@ -244,3 +244,4 @@ python .venv\Scripts\mavlogdump.py --format csv --types ATTITUDE my_telemetry.tl
 11. Using Pymavlink Libraries (mavgen) | MAVLink Guide. https://mavlink.io/en/mavgen_python/.
 12. Format of Waypoint Files From Missionplanner - Discussions - diydrones. https://diydrones.com/forum/topics/format-of-waypoint-files-from-missionplanner.
 13. Skillfactory media - Блог/Словарь IT/CSV. https://blog.skillfactory.ru/glossary/csv-format/?ysclid=mb7qz55o5p646558387.
+14. Epoch & Unix Timestamp Conversion Tools. https://unixtime.org/.
