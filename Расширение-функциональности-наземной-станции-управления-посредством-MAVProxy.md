@@ -191,17 +191,7 @@ Saved 2 waypoints to way.txt
 Saved waypoints to way.txt
 ```
 
-Также `MAVProxy` позволяет управлять журналами телеметрии дрона. Используйте для просмотра списка логов на дроне и удаления всех логов на панели автопилот.
-```
-log list
-log erase
-```
-Используйте для начала загрузки конкретный лог к указанному имени файла, чтобы увидеть, передать статус и отменить загрузку.
-```
-log download [lognumber] [filename]
-log status
-log cancel
-```
+По умолчанию в файле `mavproxy.py` есть настройка для сохранения всей телеметрии в файл `my_telemetry.tlog` [3]. Далее для конвертации файла телеметрии формата `.tlog` в файл формата `.csv` [13] использовался скрипт `mavlogdump.py`. Данный скрипт позволяет конвертировать файлы с фильтром по сообщениям MAVLink.
 
 # 7. Заключение
 В ходе проектно-технологической практики была изучена работа с наземными станциями управления БАС и рассмотрены возможности их расширения с использованием MAVProxy. Данный инструмент продемонстрировал свою эффективность в управлении БПЛА, маршрутизации MAVLink-сообщений, интеграции с другими системами (такими как Mission Planner) и возможности автоматизации задач через Python-скрипты.
@@ -236,3 +226,4 @@ log cancel
 10. Inno Setup Downloads. https://jrsoftware.org/isdl.php#stable.
 11. Using Pymavlink Libraries (mavgen) | MAVLink Guide. https://mavlink.io/en/mavgen_python/.
 12. Format of Waypoint Files From Missionplanner - Discussions - diydrones. https://diydrones.com/forum/topics/format-of-waypoint-files-from-missionplanner.
+13. Skillfactory media - Блог/Словарь IT/CSV. https://blog.skillfactory.ru/glossary/csv-format/?ysclid=mb7qz55o5p646558387.
