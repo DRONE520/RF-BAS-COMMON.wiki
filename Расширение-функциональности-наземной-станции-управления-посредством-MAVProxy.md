@@ -246,6 +246,6 @@ python .venv\Scripts\mavlogdump.py --format csv --types ATTITUDE my_telemetry.tl
 9. Официальный репозиторий MAVProxy (GitHub). https://github.com/ArduPilot/MAVProxy.
 10. Inno Setup Downloads. https://jrsoftware.org/isdl.php#stable.
 11. Using Pymavlink Libraries (mavgen) | MAVLink Guide. https://mavlink.io/en/mavgen_python/.
-12. Format of Waypoint Files From Missionplanner - Discussions - diydrones. https://diydrones.com/forum/topics/format-of-waypoint-files-from-missionplanner.
+12. Mission Protocol. https://mavlink.io/en/services/mission.html.
 13. Skillfactory media - Блог/Словарь IT/CSV. https://blog.skillfactory.ru/glossary/csv-format/?ysclid=mb7qz55o5p646558387.
 14. Epoch & Unix Timestamp Conversion Tools. https://unixtime.org/.
