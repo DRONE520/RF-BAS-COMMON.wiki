@@ -119,7 +119,7 @@ mavproxy --master=COM8 --out 127.0.0.1:14550
 ```
 В консоли ПО должны появиться сообщения о подключении (рис. 2).  
 
-| ![консоль mavproxy](https://github.com/user-attachments/assets/7c8a9142-8188-422f-911e-864f80e454ba) |
+| ![консоль mavproxy](https://github.com/user-attachments/assets/655a7534-3a5e-4371-9eb1-65cdef6204d1) |
 |:---------------:|
 | Рисунок 2. Консоль MAVProxy: слева окно для вывода информации; справа окно для ввода команд | 
 
